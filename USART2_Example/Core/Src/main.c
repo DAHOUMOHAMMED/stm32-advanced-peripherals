@@ -34,7 +34,7 @@ int main()
 	UART2_Init();
 
 	uint16_t Length = strlen(user_data);
-	HAL_UART_Transmit(&huart2, (uint8_t*)user_data, Length, HAL_MAX_DELAY) ;
+	HAL_UART_Transmit_IT(&huart2, (uint8_t*)user_data, Length) ;
 
 
 	HAL_UART_Receive_IT(&huart2, &recieved_data, 1);
@@ -86,6 +86,12 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	}
 
 	HAL_UART_Receive_IT(&huart2, &recieved_data, 1);
+}
+
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+{
+	char *msg = "Tx IT\r\n";
+	HAL_UART_Transmit(&huart2,(uint8_t*)msg , strlen(msg), HAL_MAX_DELAY);
 }
 
 void Error_handler(void)
