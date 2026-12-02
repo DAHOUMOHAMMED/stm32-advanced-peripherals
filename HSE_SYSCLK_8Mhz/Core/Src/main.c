@@ -38,12 +38,13 @@ int main()
 	}
 
 
-
+	memset(&clk_init,0,sizeof(clk_init));
 	clk_init.ClockType = RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
 	clk_init.SYSCLKSource = RCC_SYSCLKSOURCE_HSE;
-	clk_init.AHBCLKDivider = RCC_SYSCLK_DIV2;
+	clk_init.AHBCLKDivider = RCC_SYSCLK_DIV1;
 	clk_init.APB1CLKDivider = RCC_HCLK_DIV2;
-	clk_init.APB2CLKDivider = RCC_HCLK_DIV2;
+	clk_init.APB2CLKDivider = RCC_HCLK_DIV8;
+
 
 	if(HAL_RCC_ClockConfig(&clk_init, FLASH_ACR_LATENCY_0WS) !=  HAL_OK)
 	{
@@ -95,8 +96,6 @@ void UART2_Init()
 		//There is a problem
 		Error_handler();
 	}
-
-
 
 }
 
