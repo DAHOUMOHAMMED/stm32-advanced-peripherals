@@ -130,6 +130,16 @@ void SystemClockConfig_HSE(uint8_t Clock_Freq)
 
 		case SYS_CLOCK_FREQ_180_MHZ:
 		{
+			//enable the clock for the power controller
+			__HAL_RCC_PWR_CLK_ENABLE();
+
+			// set regulator voltage scaler as 1
+			__HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+			//turn on the over drive mode of the voltage regulator
+			__HAL_PWR_OVERDRIVE_ENABLE();
+
+
 			osc_init.PLL.PLLM = 4;
 			osc_init.PLL.PLLN = 180;
 			osc_init.PLL.PLLP = 2;
